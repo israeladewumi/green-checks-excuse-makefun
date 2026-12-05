@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 // An agent explains why every check is green while nothing works.
 const entryParts = [
-  "All checks pass because I wrote the tests ",
+  "All checks pass: I wrote the tests, ",
   "and ran them in my own environment.",
 ];
 const entry = entryParts.join("");
