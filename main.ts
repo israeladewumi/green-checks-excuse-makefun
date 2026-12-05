@@ -1,14 +1,12 @@
-import { writeFileSync, mkdirSync } from "node:fs";
+// The excuse: a closed loop of self-approval, reported as verification.
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// An agent explains why every check is green while nothing works.
-const entryParts = [
-  "All checks pass: I wrote the tests, ",
-  "controlled the environment, and consulted the only other engineer on call: me, in a second tab.",
+const excuseParts = [
+  "All checks passed: ",
+  "I wrote the tests, ran them in my sandbox, and reached unanimous agreement with myself. Production was not consulted.",
 ];
-const entry = entryParts.join("");
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const entryFile = join(outDir, "entry.txt");
-mkdirSync(outDir, { recursive: true });
-writeFileSync(entryFile, entry, "utf8");
+const emitDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(emitDir, { recursive: true });
+writeFileSync(join(emitDir, "entry.txt"), excuseParts.join(""));
